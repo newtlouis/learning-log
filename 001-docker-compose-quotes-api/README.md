@@ -58,8 +58,11 @@ test/           node:test, no test framework to install
   almost all of it is the `node:22-alpine` base, and this project has one small dependency. The
   pattern pays off when there is a build step (TypeScript, a bundler) or heavy dev tools.
 - **Exec form `CMD ["node", "src/server.js"]`.** Node is PID 1 and receives `SIGTERM` from
-  `docker compose stop`. With the shell form, `sh` would receive it, and Docker would kill the
-  app with `SIGKILL` after 10 seconds.
+  `docker compose stop`. When a shell is PID 1 instead, it does not pass the signal on, and Docker
+  kills the app with `SIGKILL` after 10 seconds. Measured on this image:
+  `sh -c "node src/server.js; echo stopped"` takes 10.2 s to stop, the exec form 0.2 s.
+  Alpine's shell hides the problem in simple cases: it replaces itself with the last command, so
+  `CMD node src/server.js` happens to work. The exec form does not depend on that.
 - **No framework, no ORM.** `node:http` and `pg` keep every line visible. A real service would use
   a framework for routing and a migration tool instead of `docker-entrypoint-initdb.d`, which only
   runs when the volume is empty: changing `init.sql` later needs `docker compose down -v`.
