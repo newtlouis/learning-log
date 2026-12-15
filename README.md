@@ -20,3 +20,4 @@ point here is learning: every project comes with notes that I study afterwards.
 
 | Date | Folder | Technology | What it does |
 |---|---|---|---|
+| 2026-12-15 | [001-docker-compose-quotes-api](001-docker-compose-quotes-api/) | Docker, Docker Compose | A quotes API and its Postgres: multi-stage image, health checks, graceful shutdown, tests in Compose |
