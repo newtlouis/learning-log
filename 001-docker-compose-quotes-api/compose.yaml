@@ -1,0 +1,45 @@
+# Local development only: the credentials below are not secrets.
+name: quotes-api
+
+x-database-url: &database-url postgres://quotes:quotes@db:5432/quotes
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: quotes
+      POSTGRES_PASSWORD: quotes
+      POSTGRES_DB: quotes
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # "Container started" is not "database ready": ask Postgres itself.
+      test: ["CMD-SHELL", "pg_isready -U quotes -d quotes"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      target: runtime
+    environment:
+      DATABASE_URL: *database-url
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # The image has no curl: Node's own fetch does the check.
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  db-data:
