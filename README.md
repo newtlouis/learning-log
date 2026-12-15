@@ -1,0 +1,22 @@
+# learning-log
+
+One small project a day to learn or practise a technology.
+
+I am a PHP / Symfony backend developer. This repository is where I try the tools that show up in
+the jobs I look at: other languages, cloud services, front-end frameworks, infrastructure. Each
+folder is a small, working project with tests and a README that explains the choices and their
+trade-offs.
+
+The code is written with Claude Code as a pair programmer. That is how I work every day, and the
+point here is learning: every project comes with notes that I study afterwards.
+
+## Rules
+
+- Each project runs with one command, and its tests pass.
+- Cloud services are practised with local emulators (Azurite, LocalStack, kind): no account, no bill.
+- Small commits, one topic each.
+
+## Projects
+
+| Date | Folder | Technology | What it does |
+|---|---|---|---|
