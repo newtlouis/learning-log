@@ -25,6 +25,7 @@ services:
     build:
       context: .
       target: runtime
+    restart: unless-stopped
     environment:
       DATABASE_URL: *database-url
       PORT: 3000

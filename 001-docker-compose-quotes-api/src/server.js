@@ -1,7 +1,17 @@
 import pg from 'pg';
 import { createApp } from './app.js';
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+  // Without a timeout, a request waits forever when the database is unreachable.
+  connectionTimeoutMillis: 2_000,
+});
+
+// When Postgres closes an idle connection (restart, failover), the pool emits
+// 'error'. With no listener, Node treats it as fatal and the whole API exits.
+// The pool drops the broken client by itself: logging is enough.
+pool.on('error', (error) => console.error('idle database client error:', error.message));
+
 const port = Number(process.env.PORT ?? 3000);
 const server = createApp(pool);
 
