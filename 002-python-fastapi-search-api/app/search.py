@@ -12,7 +12,9 @@ async def search_products(
     # quoted phrases) and never raises on bad syntax, unlike to_tsquery.
     query = func.websearch_to_tsquery("english", text)
     matches = Product.search_vector.bool_op("@@")(query)
-    rank = func.ts_rank(Product.search_vector, query).label("rank")
+    # ts_rank_cd, not ts_rank: with an excluded word ("walnut -chair"), ts_rank gives
+    # every match the same tiny score and the relevance order is lost.
+    rank = func.ts_rank_cd(Product.search_vector, query).label("rank")
 
     total = await session.scalar(select(func.count()).select_from(Product).where(matches))
     rows = await session.execute(

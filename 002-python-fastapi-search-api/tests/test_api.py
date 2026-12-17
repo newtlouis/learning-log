@@ -31,6 +31,13 @@ def test_a_minus_sign_excludes_a_word(client, add):
     assert names(search(client, "oak -shelf")) == ["Oak table"]
 
 
+def test_excluding_a_word_keeps_the_ranking(client, add):
+    add("Wall shelf", "Goes well with a walnut desk")
+    add("Walnut desk")
+
+    assert names(search(client, "walnut -chair")) == ["Walnut desk", "Wall shelf"]
+
+
 def test_pages_do_not_overlap_when_ranks_are_equal(client, add):
     ids = [add("Oak table") for _ in range(3)]
 
