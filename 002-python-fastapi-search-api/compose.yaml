@@ -3,5 +3,28 @@ services:
     build:
       context: .
       target: runtime
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app
     ports:
       - "127.0.0.1:8002:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    # Throwaway credentials for a database that is never published.
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app", "-d", "app"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  data:
