@@ -19,6 +19,10 @@ services:
       DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app
     ports:
       - "127.0.0.1:8002:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 2s
+      retries: 30
     depends_on:
       db:
         condition: service_healthy
