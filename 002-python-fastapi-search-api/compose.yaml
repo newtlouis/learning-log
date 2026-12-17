@@ -1,3 +1,15 @@
+x-postgres: &postgres
+  image: postgres:17-alpine
+  # Throwaway credentials for a database that is never published.
+  environment:
+    POSTGRES_USER: app
+    POSTGRES_PASSWORD: app
+    POSTGRES_DB: app
+  healthcheck:
+    test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app", "-d", "app"]
+    interval: 2s
+    retries: 30
+
 services:
   api:
     build:
@@ -12,19 +24,30 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:17-alpine
-    # Throwaway credentials for a database that is never published.
-    environment:
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
-      POSTGRES_DB: app
+    <<: *postgres
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "app", "-d", "app"]
-      interval: 2s
-      retries: 30
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    environment:
+      DATABASE_URL: postgresql+asyncpg://app:app@test-db:5432/app
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  # The tests empty the table, so they get their own database, kept in memory.
+  test-db:
+    <<: *postgres
+    profiles: [test]
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data
 
 volumes:
   data:
