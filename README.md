@@ -22,3 +22,4 @@ point here is learning: every project comes with notes that I study afterwards.
 |---|---|---|---|
 | 2026-12-15 | [001-docker-compose-quotes-api](001-docker-compose-quotes-api/) | Docker, Docker Compose | A quotes API and its Postgres: multi-stage image, health checks, graceful shutdown, tests in Compose |
 | 2026-12-17 | [002-python-fastapi-search-api](002-python-fastapi-search-api/) | Python, FastAPI, PostgreSQL | A product search API: async SQLAlchemy, Postgres full-text search with ranking, tests on a real database |
+| 2026-12-22 | [003-react-quote-tracker](003-react-quote-tracker/) | React, Vite, Vitest | A quote tracker UI: controlled form, live filter, custom data hook, component tests with Testing Library |
