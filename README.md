@@ -24,3 +24,4 @@ point here is learning: every project comes with notes that I study afterwards.
 | 2026-12-17 | [002-python-fastapi-search-api](002-python-fastapi-search-api/) | Python, FastAPI, PostgreSQL | A product search API: async SQLAlchemy, Postgres full-text search with ranking, tests on a real database |
 | 2026-12-22 | [003-react-quote-tracker](003-react-quote-tracker/) | React, Vite, Vitest | A quote tracker UI: controlled form, live filter, custom data hook, component tests with Testing Library |
 | 2026-12-23 | [004-typescript-zod-quote-input](004-typescript-zod-quote-input/) | TypeScript, Zod | A quote endpoint validated by one Zod schema: inferred types, discriminated union, field errors, HTTP tests |
+| 2026-12-24 | [005-vue3-quote-tracker](005-vue3-quote-tracker/) | Vue 3, Vite, Vitest | The quote tracker of project 003 in Vue: composable, computed, v-model, component tests with Vue Test Utils |
