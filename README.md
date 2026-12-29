@@ -25,3 +25,4 @@ point here is learning: every project comes with notes that I study afterwards.
 | 2026-12-22 | [003-react-quote-tracker](003-react-quote-tracker/) | React, Vite, Vitest | A quote tracker UI: controlled form, live filter, custom data hook, component tests with Testing Library |
 | 2026-12-23 | [004-typescript-zod-quote-input](004-typescript-zod-quote-input/) | TypeScript, Zod | A quote endpoint validated by one Zod schema: inferred types, discriminated union, field errors, HTTP tests |
 | 2026-12-24 | [005-vue3-quote-tracker](005-vue3-quote-tracker/) | Vue 3, Vite, Vitest | The quote tracker of project 003 in Vue: composable, computed, v-model, component tests with Vue Test Utils |
+| 2026-12-29 | [006-graphql-dataloader](006-graphql-dataloader/) | GraphQL, DataLoader, Vitest | A quotes schema that shows the N+1 problem with a query counter (9 queries), then batches it with DataLoader (3 queries) |
