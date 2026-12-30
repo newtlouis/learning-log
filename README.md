@@ -26,3 +26,4 @@ point here is learning: every project comes with notes that I study afterwards.
 | 2026-12-23 | [004-typescript-zod-quote-input](004-typescript-zod-quote-input/) | TypeScript, Zod | A quote endpoint validated by one Zod schema: inferred types, discriminated union, field errors, HTTP tests |
 | 2026-12-24 | [005-vue3-quote-tracker](005-vue3-quote-tracker/) | Vue 3, Vite, Vitest | The quote tracker of project 003 in Vue: composable, computed, v-model, component tests with Vue Test Utils |
 | 2026-12-29 | [006-graphql-dataloader](006-graphql-dataloader/) | GraphQL, DataLoader, Vitest | A quotes schema that shows the N+1 problem with a query counter (9 queries), then batches it with DataLoader (3 queries) |
+| 2026-12-30 | [007-azure-blob-sas](007-azure-blob-sas/) | Azure Blob Storage, Azurite, SAS | Private container for quote PDFs, short-lived read-only SAS links, tests on a local emulator (expiry, scope, permissions) |
